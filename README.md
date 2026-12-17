@@ -40,30 +40,31 @@ R processes (package `parallel`, part of R).
 
 ## How to run
 
-From any working directory (the script moves to its own folder, which holds `data/` and `models/`, and saves the figures
-there):
+You can run the script from any folder. It switches to its own folder, where `data/` and `models/` are, and saves the
+figures there.
 
 ```sh
 Rscript reproduce_figures.R            # full run, as in the paper
 Rscript reproduce_figures.R --quick    # quick test
 ```
 
-In RStudio or VS Code (R extension) you can also source the script or run it line by line: the script takes the folder
-from the file in the active editor tab, through the `rstudioapi` package. In other editors, set the working directory to
-this folder first. For the quick test, set `QUICK <- TRUE` in section 2. Section 2 also holds the number of bootstrap resamples (`N_BOOT`, 1,000 as in the paper), the number of
-random-error replicates per dataset (`N_REPS`, 1,000 as in the paper) and the number of parallel R processes
-(`N_WORKERS`, the number of cores minus 2, at most 16).
+You can also source the script or run it line by line in RStudio, or in VS Code with the R extension. The script then
+finds its folder from the file open in the active editor tab, using the `rstudioapi` package. In other editors, set the
+working directory to this folder first. For the quick test, set `QUICK <- TRUE` in section 2 of the script. Section 2
+also sets the number of bootstrap resamples (`N_BOOT`, 1,000 in the paper), the number of random-error replicates per
+dataset (`N_REPS`, 1,000 in the paper) and the number of parallel R processes (`N_WORKERS`, the number of cores minus 2,
+up to 16).
 
-Run time on the development machine (Windows 11, 22 logical cores, 16 parallel processes): full run about 17 minutes;
-quick test about 1 minute. With fewer parallel processes the full run takes longer, and the numbers stay the same. The
-quick test uses 20 resamples and 20 replicates and writes to `figures_quick/`, so it does not overwrite `figures/`. It
-only shows that everything runs: its numbers are noisy and are not those of the paper.
+On the development machine (Windows 11, 22 logical cores, 16 parallel processes), the full run takes about 17 minutes
+and the quick test about 1 minute. With fewer parallel processes the full run takes longer, but the numbers do not
+change. The quick test uses 20 resamples and 20 replicates and saves its figures in `figures_quick/`, so it leaves
+`figures/` untouched. It only checks that the script runs; its numbers are noisy and differ from the paper's.
 
-With the default settings the script gives the numbers of the paper. It uses the paper's seeds: the bootstrap resamples
-of the original MEDWACS paper (seed 27, `rsample::bootstraps`), and one seed for every random-error replicate and
-resample, so the numbers do not depend on the number of parallel processes. On the development machine, with R 4.6.2 and
-the package versions above, the four PNG files are the same as the paper's figures, byte for byte. Other operating
-systems or package versions can give differences at the floating-point level, and other fonts can change the look of the
+With the default settings the script reproduces the numbers in the paper. It uses the paper's seeds: seed 27 for the
+bootstrap resamples (`rsample::bootstraps`), as in the original MEDWACS paper, and a separate seed for each random-error
+replicate and resample, so the results do not depend on the number of parallel processes. On the development machine,
+with R 4.6.2 and the package versions above, the four PNG files are identical to the paper's figures. Other operating
+systems or package versions can give very small numerical differences, and other fonts can change the look of the
 figures slightly.
 
 ## Data

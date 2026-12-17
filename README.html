@@ -491,37 +491,38 @@ part of R).</p>
 </div>
 <div id="how-to-run" class="section level2">
 <h2>How to run</h2>
-<p>From any working directory (the script moves to its own folder, which
-holds <code>data/</code> and <code>models/</code>, and saves the figures
-there):</p>
+<p>You can run the script from any folder. It switches to its own
+folder, where <code>data/</code> and <code>models/</code> are, and saves
+the figures there.</p>
 <pre class="sh"><code>Rscript reproduce_figures.R            # full run, as in the paper
 Rscript reproduce_figures.R --quick    # quick test</code></pre>
-<p>In RStudio or VS Code (R extension) you can also source the script or
-run it line by line: the script takes the folder from the file in the
-active editor tab, through the <code>rstudioapi</code> package. In other
-editors, set the working directory to this folder first. For the quick
-test, set <code>QUICK &lt;- TRUE</code> in section 2. Section 2 also
-holds the number of bootstrap resamples (<code>N_BOOT</code>, 1,000 as
-in the paper), the number of random-error replicates per dataset
-(<code>N_REPS</code>, 1,000 as in the paper) and the number of parallel
-R processes (<code>N_WORKERS</code>, the number of cores minus 2, at
-most 16).</p>
-<p>Run time on the development machine (Windows 11, 22 logical cores, 16
-parallel processes): full run about 17 minutes; quick test about 1
-minute. With fewer parallel processes the full run takes longer, and the
-numbers stay the same. The quick test uses 20 resamples and 20
-replicates and writes to <code>figures_quick/</code>, so it does not
-overwrite <code>figures/</code>. It only shows that everything runs: its
-numbers are noisy and are not those of the paper.</p>
-<p>With the default settings the script gives the numbers of the paper.
-It uses the paper’s seeds: the bootstrap resamples of the original
-MEDWACS paper (seed 27, <code>rsample::bootstraps</code>), and one seed
-for every random-error replicate and resample, so the numbers do not
-depend on the number of parallel processes. On the development machine,
-with R 4.6.2 and the package versions above, the four PNG files are the
-same as the paper’s figures, byte for byte. Other operating systems or
-package versions can give differences at the floating-point level, and
-other fonts can change the look of the figures slightly.</p>
+<p>You can also source the script or run it line by line in RStudio, or
+in VS Code with the R extension. The script then finds its folder from
+the file open in the active editor tab, using the
+<code>rstudioapi</code> package. In other editors, set the working
+directory to this folder first. For the quick test, set
+<code>QUICK &lt;- TRUE</code> in section 2 of the script. Section 2 also
+sets the number of bootstrap resamples (<code>N_BOOT</code>, 1,000 in
+the paper), the number of random-error replicates per dataset
+(<code>N_REPS</code>, 1,000 in the paper) and the number of parallel R
+processes (<code>N_WORKERS</code>, the number of cores minus 2, up to
+16).</p>
+<p>On the development machine (Windows 11, 22 logical cores, 16 parallel
+processes), the full run takes about 17 minutes and the quick test about
+1 minute. With fewer parallel processes the full run takes longer, but
+the numbers do not change. The quick test uses 20 resamples and 20
+replicates and saves its figures in <code>figures_quick/</code>, so it
+leaves <code>figures/</code> untouched. It only checks that the script
+runs; its numbers are noisy and differ from the paper’s.</p>
+<p>With the default settings the script reproduces the numbers in the
+paper. It uses the paper’s seeds: seed 27 for the bootstrap resamples
+(<code>rsample::bootstraps</code>), as in the original MEDWACS paper,
+and a separate seed for each random-error replicate and resample, so the
+results do not depend on the number of parallel processes. On the
+development machine, with R 4.6.2 and the package versions above, the
+four PNG files are identical to the paper’s figures. Other operating
+systems or package versions can give very small numerical differences,
+and other fonts can change the look of the figures slightly.</p>
 </div>
 <div id="data" class="section level2">
 <h2>Data</h2>
