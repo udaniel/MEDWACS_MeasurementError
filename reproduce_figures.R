@@ -58,7 +58,8 @@ NOISE_SD_HEIGHT_CM <- 1:5          # SD of the random height error (cm)
 # data/, models/ and the figure folders sit next to this script, so the working directory becomes the folder of this script,
 # wherever R was started. The folder is found when the script is run with Rscript or source(), and also when it is run line by
 # line in RStudio or in VS Code (R extension): there the file of the active editor tab is used, through the rstudioapi package
-# (RStudio has it; the VS Code extension emulates it). The parallel workers started in section 5 inherit the folder.
+# (a CRAN package, installed separately; the VS Code extension emulates it). The parallel workers started in section 5
+# inherit the folder.
 script_dir <- function() {
     file <- sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE))   # Rscript
     if (!length(file)) file <- unlist(lapply(rev(sys.frames()), function(fr) fr$ofile))             # source()

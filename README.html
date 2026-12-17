@@ -491,22 +491,28 @@ part of R).</p>
 </div>
 <div id="how-to-run" class="section level2">
 <h2>How to run</h2>
-<p>You can run the script from any folder. It switches to its own
-folder, where <code>data/</code> and <code>models/</code> are, and saves
-the figures there.</p>
+<p>The easiest way is RStudio. On the GitHub page of this repository,
+click Code, then Download ZIP, and unzip the folder. Open
+<code>reproduce_figures.R</code> in RStudio and run it line by line, or
+click Source to run it all at once. For the quick test, set
+<code>QUICK &lt;- TRUE</code> in section 2 of the script first.</p>
+<p>When you run the script line by line, it finds its folder from the
+file in the active editor tab, using the <code>rstudioapi</code>
+package. If that package is not installed, install it with
+<code>install.packages(&quot;rstudioapi&quot;)</code>, or choose Session &gt; Set
+Working Directory &gt; To Source File Location before you start. VS Code
+with the R extension works the same way. In other editors, set the
+working directory to this folder first.</p>
+<p>You can also run the script from a terminal, from any folder. It
+switches to its own folder, where <code>data/</code> and
+<code>models/</code> are, and saves the figures there.</p>
 <pre class="sh"><code>Rscript reproduce_figures.R            # full run, as in the paper
 Rscript reproduce_figures.R --quick    # quick test</code></pre>
-<p>You can also source the script or run it line by line in RStudio, or
-in VS Code with the R extension. The script then finds its folder from
-the file open in the active editor tab, using the
-<code>rstudioapi</code> package. In other editors, set the working
-directory to this folder first. For the quick test, set
-<code>QUICK &lt;- TRUE</code> in section 2 of the script. Section 2 also
-sets the number of bootstrap resamples (<code>N_BOOT</code>, 1,000 in
-the paper), the number of random-error replicates per dataset
-(<code>N_REPS</code>, 1,000 in the paper) and the number of parallel R
-processes (<code>N_WORKERS</code>, the number of cores minus 2, up to
-16).</p>
+<p>Section 2 of the script also sets the number of bootstrap resamples
+(<code>N_BOOT</code>, 1,000 in the paper), the number of random-error
+replicates per dataset (<code>N_REPS</code>, 1,000 in the paper) and the
+number of parallel R processes (<code>N_WORKERS</code>, the number of
+cores minus 2, up to 16).</p>
 <p>On the development machine (Windows 11, 22 logical cores, 16 parallel
 processes), the full run takes about 17 minutes and the quick test about
 1 minute. With fewer parallel processes the full run takes longer, but

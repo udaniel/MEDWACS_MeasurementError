@@ -40,20 +40,26 @@ R processes (package `parallel`, part of R).
 
 ## How to run
 
-You can run the script from any folder. It switches to its own folder, where `data/` and `models/` are, and saves the
-figures there.
+The easiest way is RStudio. On the GitHub page of this repository, click Code, then Download ZIP, and unzip the folder.
+Open `reproduce_figures.R` in RStudio and run it line by line, or click Source to run it all at once. For the quick
+test, set `QUICK <- TRUE` in section 2 of the script first.
+
+When you run the script line by line, it finds its folder from the file in the active editor tab, using the
+`rstudioapi` package. If that package is not installed, install it with `install.packages("rstudioapi")`, or choose
+Session > Set Working Directory > To Source File Location before you start. VS Code with the R extension works the
+same way. In other editors, set the working directory to this folder first.
+
+You can also run the script from a terminal, from any folder. It switches to its own folder, where `data/` and
+`models/` are, and saves the figures there.
 
 ```sh
 Rscript reproduce_figures.R            # full run, as in the paper
 Rscript reproduce_figures.R --quick    # quick test
 ```
 
-You can also source the script or run it line by line in RStudio, or in VS Code with the R extension. The script then
-finds its folder from the file open in the active editor tab, using the `rstudioapi` package. In other editors, set the
-working directory to this folder first. For the quick test, set `QUICK <- TRUE` in section 2 of the script. Section 2
-also sets the number of bootstrap resamples (`N_BOOT`, 1,000 in the paper), the number of random-error replicates per
-dataset (`N_REPS`, 1,000 in the paper) and the number of parallel R processes (`N_WORKERS`, the number of cores minus 2,
-up to 16).
+Section 2 of the script also sets the number of bootstrap resamples (`N_BOOT`, 1,000 in the paper), the number of
+random-error replicates per dataset (`N_REPS`, 1,000 in the paper) and the number of parallel R processes (`N_WORKERS`,
+the number of cores minus 2, up to 16).
 
 On the development machine (Windows 11, 22 logical cores, 16 parallel processes), the full run takes about 17 minutes
 and the quick test about 1 minute. With fewer parallel processes the full run takes longer, but the numbers do not
