@@ -1,0 +1,16 @@
+# R and RStudio session files
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Ruserdata
+.Renviron
+.Rproj.user/
+
+# Output of the quick test (Rscript reproduce_figures.R --quick)
+figures_quick/
+
+# Windows, OneDrive and macOS system files
+desktop.ini
+Thumbs.db
+.DS_Store
